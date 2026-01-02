@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+
+{% block title %}Verify Account — Resume Builder{% endblock %}
+
+{% block content %}
+<style>
+  .verify-container{display:flex;align-items:center;justify-content:center;min-height:calc(100vh - 80px);padding:40px 20px}
+  .verify-card{background:rgba(255,255,255,0.04);padding:24px;border-radius:12px;max-width:480px;width:100%;text-align:center}
+  img.qr{width:180px;height:180px;margin:12px auto;display:block}
+  input{padding:12px;border-radius:8px;border:0;background:rgba(255,255,255,0.06);color:#fff;width:100%;box-sizing:border-box}
+  button{margin-top:12px;padding:12px;border-radius:8px;border:0;background:linear-gradient(90deg,#6ee7b7,#60a5fa);color:#042028;font-weight:700;width:100%}
+  p.small{color:rgba(255,255,255,0.7);font-size:14px}
+  a{
+    text-decoration: none;
+    color: black;
+    font-size: 0.9rem;
+    font-weight: 500;
+  }
+  .rr{
+    margin-top: 12px;
+    background: linear-gradient(90deg, #6ee7b7, #60a5fa);
+    padding: 8px;
+    border-radius: 9px;
+  }
+</style>
+
+<div class="verify-container">
+  <div class="verify-card">
+    <h2>Verify your account</h2>
+    <p class="small">Scan this QR with Microsoft Authenticator (or enter the secret) and enter the one-time code below.</p>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div style="margin:8px 0;">
+          {% for category, msg in messages %}
+            <div style="color: {% if category == 'danger' %}#ff6b6b{% elif category == 'success' %}#6ee7b7{% else %}#fff{% endif %}; margin-bottom:6px;">{{ msg }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    {% if qr_data_uri %}
+      <img class="qr" src="{{ qr_data_uri }}" alt="Scan QR code" />
+    {% else %}
+      <p class="small">Unable to display QR code.</p>
+    {% endif %}
+
+    {% if provisioning_uri %}
+      <p class="small">Provisioning URI: <code style="display:block;word-break:break-all;margin-top:6px;color:#cbd5e1">{{ provisioning_uri }}</code></p>
+    {% endif %}
+
+    {% if secret %}
+      <p class="small">Can't scan? Add account manually using secret: <strong style="display:block;margin-top:6px;color:#fff">{{ secret }}</strong></p>
+    {% endif %}
+
+    <form method="POST" action="{{ url_for('verify_signup') }}">
+      <div style="margin-top:12px">
+        <input name="code" placeholder="Enter 6-digit code" required maxlength="6" autofocus />
+      </div>
+      <button type="submit">Verify & Complete Signup</button>
+    </form>
+
+    <p style="margin-top:12px" class="rr"><a href="{{ url_for('signup') }}">Back to signup</a></p>
+  </div>
+</div>
+
+{% endblock %}

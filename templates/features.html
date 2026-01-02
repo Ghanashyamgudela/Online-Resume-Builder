@@ -1,0 +1,232 @@
+{% extends "base.html" %}
+
+{% block title %}Features & Templates — Resume Builder{% endblock %}
+
+{% block content %}
+<style>
+  .templates-container{
+    max-width:1200px;
+    margin:40px auto;
+    padding:0 20px;
+  }
+
+  .templates-header{
+    text-align:center;
+    margin-bottom:50px;
+  }
+
+  .templates-header h1{
+    font-size:32px;
+    margin:0 0 16px 0;
+  }
+
+  .templates-header p{
+    color:var(--muted);
+    margin:0;
+  }
+
+  .template-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:24px;
+  }
+
+  .template-card{
+    background:rgba(255,255,255,0.03);
+    border:1px solid rgb(255 255 255 / 55%);
+    border-radius:12px;
+    overflow:hidden;
+    transition: all 0.2s;
+  }
+
+  .template-card:hover{
+    background:rgba(255,255,255,0.05);
+    border-color:rgba(255,255,255,0.1);
+    transform: translateY(-4px);
+  }
+
+  .template-preview{
+    height:280px;
+    background:linear-gradient(135deg,#071123,#0b1220);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    color:var(--muted);
+    font-size:14px;
+    overflow:hidden;
+    position:relative;
+  }
+
+  .template-preview img{
+    max-width:100%;
+    max-height:100%;
+    object-fit:cover;
+    width:100%;
+    height:100%;
+  }
+
+  .template-info{
+    padding:20px;
+  }
+
+  .template-info h3{
+    margin:0 0 8px 0;
+    font-size:18px;
+  }
+
+  .template-info p{
+    margin:0 0 16px 0;
+    font-size:13px;
+    color:var(--muted);
+  }
+
+  .template-actions{
+    display:flex;
+    gap:8px;
+  }
+
+  .btn{
+    appearance:none;
+    border:0;
+    padding:10px 14px;
+    border-radius:8px;
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+    transition: all 0.2s;
+    flex:1;
+  }
+
+  .btn-primary{
+    background:linear-gradient(90deg,#6ee7b7,#60a5fa);
+    color:#042028;
+  }
+
+  .btn-primary:hover{
+    opacity:0.9;
+  }
+
+  .features-section{
+    margin-top:60px;
+    padding:40px;
+    background:rgba(255,255,255,0.03);
+    border-radius:12px;
+    border:1px solid rgb(255 255 255 / 55%);
+  }
+
+  .features-section h2{
+    margin-top:0;
+    font-size:24px;
+  }
+
+  .features-list{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:20px;
+    margin-top:20px;
+  }
+
+  .feature-item{
+    padding:16px;
+    background:rgba(255,255,255,0.02);
+    border-radius:8px;
+    border: 1px solid rgb(255 255 255 / 15%);
+  }
+
+  .feature-item h4{
+    margin:0 0 8px 0;
+    font-size:16px;
+    color:#6ee7b7;
+  }
+
+  .feature-item p{
+    margin:0;
+    font-size:13px;
+    color:var(--muted);
+  }
+</style>
+
+<div class="templates-container">
+  <div class="templates-header">
+    <h1>Resume Templates</h1>
+    <p>Professional designs that pass ATS systems and impress recruiters</p>
+  </div>
+
+  <div class="template-grid">
+    <div class="template-card">
+      <div class="template-preview"><img src="{{url_for('static',filename='1.png')}}"></div>
+      <div class="template-info">
+        <h3>Two column Layout - Design 1</h3>
+        <p>Classic two-column format with sidebar for contact and skills.</p>
+        <div class="template-actions">
+          <a href="{{ url_for('resume') }}" style="text-decoration:none"><button class="btn btn-primary">Use Template</button></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview"><img src="{{url_for('static',filename='2.png')}}"></div>
+      <div class="template-info">
+        <h3>One column Layout - Design 2</h3>
+        <p>Clean, elegant one-column format with avatar header.</p>
+        <div class="template-actions">
+          <a href="{{ url_for('resume') }}" style="text-decoration:none"><button class="btn btn-primary">Use Template</button></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview"><img src="{{url_for('static',filename='3.png')}}"></div>
+      <div class="template-info">
+        <h3>Modern Layout - Design 3</h3>
+        <p>Modern design with gradient header and full-width sections.</p>
+        <div class="template-actions">
+          <a href="{{ url_for('resume') }}" style="text-decoration:none"><button class="btn btn-primary">Use Template</button></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="template-card">
+      <div class="template-preview"><img src="{{url_for('static',filename='4.png')}}"></div>
+      <div class="template-info">
+        <h3>Minimal Layut - Design 4</h3>
+        <p>Minimal aesthetic with focus on content and clarity.</p>
+        <div class="template-actions">
+          <a href="{{ url_for('resume') }}" style="text-decoration:none"><button class="btn btn-primary">Use Template</button></a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="features-section">
+    <h2>Why Choose Our Templates?</h2>
+    <div class="features-list">
+      <div class="feature-item">
+        <h4>✓ ATS Optimized</h4>
+        <p>Structured layouts that pass applicant tracking systems.</p>
+      </div>
+      <div class="feature-item">
+        <h4>✓ Professional</h4>
+        <p>Designed by HR experts for maximum impact.</p>
+      </div>
+      <div class="feature-item">
+        <h4>✓ Easy to Use</h4>
+        <p>Simple form-based builder, no design skills needed.</p>
+      </div>
+      <div class="feature-item">
+        <h4>✓ Download PDF</h4>
+        <p>Export as PDF or share a live online resume link.</p>
+      </div>
+      <div class="feature-item">
+        <h4>✓ Mobile Ready</h4>
+        <p>Looks great on all devices and screen sizes.</p>
+      </div>
+      <div class="feature-item">
+        <h4>✓ Fast Export</h4>
+        <p>Generate PDFs instantly with one click.</p>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

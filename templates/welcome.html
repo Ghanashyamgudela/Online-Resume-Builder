@@ -1,0 +1,545 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Builder — Welcome{% endblock %}
+
+{% block description %}Create a professional resume in minutes. Templates, guided tips and one-click exports.{% endblock
+%}
+
+{% block content %}
+<style>
+  body {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container {
+    width: 100%;
+
+    padding-bottom: 10%;
+    max-width: var(--max-width);
+    gap: 28px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero {
+    padding: 36px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: var(--radius);
+    box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+    margin-bottom: 33px;
+    width: 100%;
+
+  }
+
+
+
+  .kicker {
+    display: inline-block;
+    padding: 6px 10px;
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #05203b;
+    font-weight: 700;
+    border-radius: 999px;
+    font-size: 13px;
+    margin-bottom: 18px;
+  }
+
+  h1 {
+    margin: 0 0 14px 0;
+    font-size: 36px;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+  }
+
+  p.lead {
+    margin: 0 0 22px 0;
+    color: var(--muted);
+    font-size: 16px;
+    max-width: 54ch;
+  }
+
+  .live-time{ text-align:center; color:var(--muted); font-size:14px; margin-bottom:14px }
+  .live-time strong{ color:#e6eef8; margin-left:6px }
+
+  #loginBtn,
+  #signinBtn {
+    color: white;
+
+
+    background: transparent;
+    border: 1px solid white;
+  }
+
+
+  .ctas {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px
+  }
+  #chatEdu{
+    appearance: none;
+    -webkit-appearance: none;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.08);
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    color: #e6eef8;
+    font-size: 14px;
+    min-width: 180px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s, transform .12s;
+  }
+  #chatEdu:focus{ box-shadow: 0 8px 24px rgba(99,102,241,0.12); border-color: rgba(99,102,241,0.6); transform: translateY(-1px); }
+  #chatEdu option{ background: transparent; color: inherit; }
+
+  .btn {
+    appearance: none;
+    border: 0;
+    padding: 11px 16px;
+    border-radius: 10px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: linear-gradient(90deg, var(--accent1), var(--accent2));
+    color: #05203b;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(96, 165, 250, 0.2);
+  }
+
+  .btn-ghost {
+    background: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    color: #e6eef8;
+  }
+
+  .btn-ghost:hover {
+    background: rgba(255, 255, 255, 0.05);
+  }
+
+  .quick-start {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 24px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.02);
+    border-radius: 10px;
+    border: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  #nameInput {
+    appearance: none;
+    padding: 10px 12px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    font-size: 14px;
+  }
+
+  #nameInput:focus {
+    box-shadow: 0 2px 10px rgba(96, 165, 250, 0.2);
+  }
+
+  .features {
+    margin-top: 26px;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 16px;
+  }
+  section.chatbot {
+    border-radius: 14px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    padding: 22px;
+}
+
+
+
+  .feature {
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 10px;
+    border: 1px solid rgb(255 255 255 / 15%);
+
+  }
+  #chatEdu {
+  background-color: #0b1220;
+  color: #fff;
+  border-radius: 8px;
+  padding: 10px;
+  border: 1px solid #333;
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+
+
+  .feature h4 {
+    margin: 0 0 6px 0;
+    font-size: 14px;
+    color: #6ee7b7;
+  }
+
+  .feature p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  footer {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid rgba(255, 255, 255, 0.04);
+  }
+
+  footer a {
+    color: inherit;
+    opacity: 0.8;
+  }
+
+  footer small {
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  .contact {
+
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.03);
+    border-radius: 14px;
+    border: 1px solid rgb(255 255 255 / 55%);
+    display: block;
+    width: 40%;
+  }
+
+  .contact h2 {
+    margin-top: 0;
+    font-size: 24px;
+  }
+
+  .contact p {
+    color: var(--muted);
+    max-width: 60ch;
+  }
+
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    margin-top: 16px;
+    max-width: 420px;
+  }
+
+  .contact-form input,
+  .contact-form textarea {
+    padding: 12px;
+    border-radius: 10px;
+    border: 0;
+    background: rgba(255, 255, 255, 0.06);
+    color: #fff;
+    outline: none;
+    font-family: inherit;
+  }
+
+  .contact-form input:focus,
+  .contact-form textarea:focus {
+    box-shadow: 0 2px 10px rgba(96, 165, 250, 0.2);
+  }
+
+  /* Disabled button look (not used - buttons always appear enabled) */
+  .disabled {
+    pointer-events: none;
+  }
+
+  .split {
+    display: flex;
+    gap: 24px;
+    justify-content: center;
+  }
+
+  .ss {
+    width: 20%;
+    background: url(https://masterbundles.com/wp-content/uploads/2023/06/01_clean-professional-creative-and-modern-resume-cv-curriculum-vitae-design-template-ms-word-apple-pages-psd-free-download-9-880.jpg);
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    
+    border: 1px solid rgb(255 255 255 / 55%);
+    border-radius: var(--radius);
+    ;
+  }
+  @media (max-width:800px){
+    #quickCreate{
+      display: none;
+    }
+    .btn-primary{
+      height: 38px;
+    }
+    .container{  padding-bottom:6%; padding-left:16px; padding-right:16px }
+    .hero{ width:100%; padding:33px ;margin-bottom: 0;}
+    .features{ grid-template-columns: 1fr; }
+    .split{ display:flex; flex-direction:column; gap:18px; align-items:stretch }
+    section.chatbot, .ss, .contact{ width:100% }
+    .chat-window{ max-width:100% }
+    .contact-form{ max-width:100% }
+    .ss{ min-height:140px; display:flex; align-items:center; justify-content:center }
+  }
+</style>
+
+{% set logged_in = session.get('user_name') %}
+<main class="container" role="main">
+  <div class="live-time" aria-live="polite">Current time: <strong id="liveTime">--</strong></div>
+  <section class="hero" aria-labelledby="welcome-title">
+    <span class="kicker">Launch faster</span>
+    <h1 id="welcome-title">Build a beautiful resume — fast</h1>
+    <p class="lead">Choose a template, fill sections with guided tips and export to PDF or share a live link. Designed
+      for clarity — recruiters notice.</p>
+
+    <div class="ctas">
+      <button class="btn btn-primary" id="startBtn">Get started — it's free</button>
+      <button class="btn btn-ghost" id="templatesBtn">Explore templates</button>
+      {% if not session.get('user_name') %}
+      <a href="{{url_for('login')}}"><button class="btn" id="loginBtn">Log in</button></a>
+      <a href="{{url_for('signup')}}"><button class="btn" id="signinBtn">Sign in</button></a>
+      {% endif %}
+    </div>
+
+    <div class="quick-start" aria-label="Quick start">
+      <div style="display:flex;flex-direction:column;gap:4px;flex:1">
+        <small>Try it quickly — enter your full name</small>
+        <input id="nameInput" type="text" placeholder="e.g. Priya Gupta" aria-label="Full name" />
+      </div>
+      <button class="btn btn-primary" id="quickCreate">Create</button>
+    </div>
+
+    <div class="features" aria-hidden="false">
+      <div class="feature">
+        <h4>ATS-ready</h4>
+        <p>Structured, semantic layouts that pass applicant tracking systems.</p>
+      </div>
+      <div class="feature">
+        <h4>One-click export</h4>
+        <p>Export PDF or share a secure live resume link instantly.</p>
+      </div>
+      <div class="feature">
+        <h4>Guided tips</h4>
+        <p>Contextual suggestions for bullets, achievements and formatting.</p>
+      </div>
+    </div>
+
+    <footer>
+      <small>By using this site you agree to our <a href="#" style="color:inherit;text-decoration:underline;">Terms</a>
+        and <a href="#" style="color:inherit;text-decoration:underline;">Privacy</a>.</small>
+    </footer>
+  </section>
+  <div class="split">
+    <section class="chatbot">
+      <h2>Resume Advisor</h2>
+      <div class="chat-window" style="max-width:360px;">
+        <div class="chat-header" style="padding:8px 12px;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#04203b;border-radius:8px 8px 0 0;font-weight:700">Advisor</div>
+        <div id="chatBox" class="messages" style="background:linear-gradient(180deg, rgba(255,255,255,0.01), transparent);padding:12px;min-height:255px;max-height:260px;overflow:auto;display:flex;flex-direction:column;gap:8px;border-bottom: 1px solid white;"></div>
+
+        <div class="chat-input" style="display:flex;gap:8px;padding:10px;border-top:1px solid rgba(255,255,255,0.03);">
+          <input id="chatName" placeholder="First name" style="flex:1;padding:10px;border-radius:8px;border:0;background:rgba(255,255,255,0.04);color:inherit" />
+          <button id="chatNext" class="btn btn-primary">Next</button>
+        </div>
+        <div id="chatNote" style="padding:8px 12px;font-size:13px;color:var(--muted)"></div>
+      </div>
+
+      <style>
+        .messages .bubble{max-width:88%;padding:10px 12px;border-radius:14px;line-height:1.3}
+        .messages .bot{align-self:flex-start;background:rgba(255,255,255,0.06);color:#e6eef8}
+        .messages .user{align-self:flex-end;background:linear-gradient(90deg,var(--accent1),var(--accent2));color:#04203b;font-weight:700}
+        .messages .actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+        .messages .actions .btn{padding:6px 10px;font-size:13px}
+      </style>
+
+      <script>
+        (function(){
+          const chatBox = document.getElementById('chatBox');
+          const chatName = document.getElementById('chatName');
+          const chatNext = document.getElementById('chatNext');
+          const chatNote = document.getElementById('chatNote');
+          const RESUME_URL = '{{ url_for("resume") }}';
+          const LOGGED_IN = {{ 'true' if logged_in else 'false' }};
+          const LOGIN_URL = '{{ url_for("login") }}';
+
+          function makeBubble(text, who){
+            const b = document.createElement('div'); b.className = 'bubble ' + who; b.textContent = text; return b;
+          }
+
+          function appendMessage(text, who){
+            const el = makeBubble(text, who);
+            chatBox.appendChild(el);
+            chatBox.scrollTop = chatBox.scrollHeight;
+          }
+
+          function showEducationPrompt(name){
+            appendMessage('Nice to meet you, ' + name + '! What is your highest educational qualification?', 'bot');
+            // replace input with select + submit
+            const parent = chatName.parentElement;
+            parent.innerHTML = '';
+            const sel = document.createElement('select'); sel.id='chatEdu'; sel.style.padding='10px'; sel.style.borderRadius='8px'; sel.style.flex='1';  sel.style.color='inherit';
+            ['High School','Diploma','Bachelor\'s','Master\'s','PhD','Other'].forEach(v=>{ const o=document.createElement('option'); o.value=v; o.text=v; sel.appendChild(o); });
+            const btn = document.createElement('button'); btn.className='btn btn-primary'; btn.type='button'; btn.textContent='Submit';
+            parent.appendChild(sel); parent.appendChild(btn);
+
+            btn.addEventListener('click', ()=>{
+              const val = sel.value;
+              appendMessage(val, 'user');
+              suggestTemplates(val);
+            });
+          }
+
+          function suggestTemplates(qualification){
+            let suggestions = [];
+            const q = qualification.toLowerCase();
+            if(q.includes('bachelor') || q.includes('master') || q.includes('phd')){
+              suggestions = ['chronological','desgin3','design4'];
+            } else if(q.includes('high') || q.includes('diploma')){
+              suggestions = ['desgin1','design2'];
+            } else {
+              suggestions = ['chronological','desgin1','desgin3','design2','design4'];
+            }
+
+            appendMessage('Based on your background I suggest:', 'bot');
+            const actions = document.createElement('div'); actions.className='actions';
+            suggestions.forEach(t => {
+              const b = document.createElement('button'); b.className='btn'; b.textContent = t; b.type='button';
+              b.addEventListener('click', ()=>{
+                if(!LOGGED_IN){ window.location.href = LOGIN_URL; return; }
+                window.location.href = RESUME_URL + '?template=' + encodeURIComponent(t);
+              });
+              actions.appendChild(b);
+            });
+            chatBox.appendChild(actions);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            chatNote.textContent = 'Click a template to start (login required for creating resumes).';
+          }
+
+          chatNext.addEventListener('click', ()=>{
+            const name = chatName.value.trim();
+            if(!name){ chatName.focus(); return; }
+            appendMessage(name, 'user');
+            showEducationPrompt(name);
+          });
+
+          // initial greeting
+          appendMessage('Hi! I can suggest a resume template for you. What is your first name?', 'bot');
+        })();
+      </script>
+    </section>
+    <section class="ss" style="display:flex;align-items:center;justify-content:center;">
+      <a href="{% if logged_in %}{{ url_for('ats_check') }}{% else %}{{ url_for('login') }}{% endif %}">
+        <button class="btn btn-primary" id="atsBtn">Check ATS Score</button>
+      </a>
+    </section>
+    <section class="contact">
+      <h2>Contact Us</h2>
+      <p>Have questions, need help, or want to request a feature? Send us a message and we'll reply within 24 hours.</p>
+      <form class="contact-form" id="contactForm" method="POST" action="{{ url_for('send_contact') }}">
+        <input type="text" name="name" id="contactName" placeholder="Your name" required />
+        <input type="email" name="email" id="contactEmail" placeholder="Your email" required />
+        <textarea name="message" id="contactMessage" placeholder="Your message" rows="4" required></textarea>
+        <button class="btn btn-primary" type="submit">Send Message</button>
+        <div id="contactStatus" style="margin-top:12px; font-size:14px; text-align:center;"></div>
+      </form>
+    </section>
+  </div>
+</main>
+
+<script>
+  const nameInput = document.getElementById('nameInput');
+  const quickCreate = document.getElementById('quickCreate');
+  const startBtn = document.getElementById('startBtn');
+  const templatesBtn = document.getElementById('templatesBtn');
+  const loginBtn = document.getElementById('loginBtn');
+  const atsBtn = document.getElementById('atsBtn');
+  const LOGGED_IN = {{ 'true' if logged_in else 'false' }};
+  const LOGIN_URL = '{{ url_for("login") }}';
+
+  quickCreate.addEventListener('click', () => {
+    if (!LOGGED_IN) { window.location.href = LOGIN_URL; return; }
+    const name = nameInput.value.trim();
+    if (!name) {
+      nameInput.focus();
+      nameInput.style.outline = '2px solid rgba(255,255,255,0.06)';
+      return;
+    }
+    window.location.href = '{{ url_for("resume") }}';
+  });
+
+  startBtn.addEventListener('click', (e) => {
+    e.preventDefault();
+  });
+
+  templatesBtn.addEventListener('click', () => {
+    if (!LOGGED_IN) { window.location.href = LOGIN_URL; return; }
+    window.location.href = '{{ url_for("features") }}';
+  });
+
+  // Contact form handler
+  const contactForm = document.getElementById('contactForm');
+  const contactStatus = document.getElementById('contactStatus');
+  contactForm.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (!LOGGED_IN) { window.location.href = LOGIN_URL; return; }
+    const name = document.getElementById('contactName').value;
+    const email = document.getElementById('contactEmail').value;
+    const message = document.getElementById('contactMessage').value;
+
+    try {
+      const response = await fetch('{{ url_for("send_contact") }}', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, message })
+      });
+
+      const data = await response.json();
+
+      if (response.ok) {
+        contactStatus.textContent = '✓ Message sent successfully! We\'ll reply soon.';
+        contactStatus.style.color = '#6ee7b7';
+        contactForm.reset();
+        setTimeout(() => {
+          contactStatus.textContent = '';
+        }, 5000);
+      } else {
+        contactStatus.textContent = data.error || 'Failed to send message. Please try again.';
+        contactStatus.style.color = '#ff6b6b';
+      }
+    } catch (err) {
+      contactStatus.textContent = 'Error: ' + err.message;
+      contactStatus.style.color = '#ff6b6b';
+    }
+  });
+</script>
+<script>
+  // Live time updater above hero
+  (function(){
+    const el = document.getElementById('liveTime');
+    if(!el) return;
+    function update(){
+      const now = new Date();
+      // format: Mon 01 Jan 2026, 13:45:12
+      const parts = now.toLocaleString(undefined, {weekday:'short', year:'numeric', month:'short', day:'2-digit', hour:'2-digit', minute:'2-digit', second:'2-digit'});
+      el.textContent = parts;
+    }
+    update();
+    setInterval(update, 1000);
+  })();
+</script>
+{% endblock %}

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        :root{
+            --bg1:#0f172a; /* deep navy */
+      --bg2:#071034; /* darker */}
+        body{
+           
+          margin:0;
+      min-height:100vh;
+     background: linear-gradient(180deg, #071123 0%, #0b1220 60%);
+      color:#e6eef8;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+
+            
+        }
+        footer div{
+          font-weight: 700;
+    font-size: 18px;
+    color: #e6eef8;
+        }
+        footer{
+          display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 32px 40px;
+  background: linear-gradient(180deg, rgba(11, 18, 32, 0.35), rgba(7, 16, 52, 0.35));
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+    .ats-form {
+  max-width: 600px;
+  margin: 40px auto;
+  padding: 25px;
+  background:linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));;
+  border-radius: 20px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+    font-family: Arial, sans-serif;
+}
+.below{
+  background: rgba(255,255,255,0.06);
+}
+p{
+  line-height: 28px;
+}
+form{
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    }
+
+.ats-form label {
+  font-weight: 600;
+  margin-bottom: 6px;
+}
+
+.ats-form textarea {
+  resize: none;
+}
+.mb-3 {
+    display: grid;
+    margin: 15px;
+}
+
+.ats-form button {
+    display: block;
+    width: 50%;
+    padding: 12px;
+    font-size: 16px;
+    font-weight: 700;
+    background: linear-gradient(90deg, #60a5fa, #6ee7b7);
+    color: #042028;
+    
+    border-radius: 14px;
+    align-self: center;
+}
+p {
+    margin-left: 455px;
+}
+
+textarea.form-control {
+   width: 95%;
+    display: block;
+    align-content: center;
+    min-height: 15px;
+    margin: 10px;
+    font-size: 14px;
+    margin-left: 22px;
+    background: inherit;
+    border: 1px solid white;
+    border-radius: 20px;
+    color: #6ee7b7;
+}
+.ats-form input[type="file"] {
+  
+    display: inline-block;
+    
+    padding: 40px;
+    border: 2px dashed var(--border-color, #ccc);
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    transition: background 0.2s ease, border-color 0.2s ease;
+    color: var(--muted, #666);
+    font-size: 16px;
+  
+}
+.ats-form input[type="file"] , textatextarea.form-control {
+  line-height: normal;
+}
+
+</style>
+</head>
+<body>
+  
+
+<form class="ats-form" action="/ats-check" method="POST" enctype="multipart/form-data">
+  <div class="mb-3">
+    <label>Upload Resume (PDF)</label>
+<input type="file" class="form-control" name="resume" accept=".pdf" required>
+  </div>
+
+  <div class="mb-3">
+    <label>Job Description</label>
+    <textarea class="form-control" name="job_description" rows="12" required></textarea>
+  </div>
+
+  <button class="btn btn-success"><i class="fa-solid fa-screwdriver-wrench"></i> Check ATS Score</button>
+</form>
+
+{% if score %}
+
+<div class="ats-result" style="display:flex;gap:18px;align-items:center;margin-left: 402px;background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));; margin-right: 402px;padding: 23px;border-radius: 24px; margin-bottom: 22px;border: 1px solid rgb(255 255 255 / 55%);">
+  <div id="gauge" class="gauge" data-score="{{ score }}" style="width:150px;height:150px;">
+    <!-- SVG will be injected here by JS -->
+  </div>
+  <div class="score-feedback" style="color:var(--text, #e6eef8);max-width:420px;">
+    <div id="scoreText" class="score-text" style="font-size:28px;font-weight:700;margin-bottom:8px;">   {{ score }}%</div>
+    <p style="margin:0;"> <i class="fa-solid fa-star-half-stroke fa-spin" style="color: #FFD43B;"></i> {{ feedback }}</p>
+  </div>
+</div>
+<div class="below">
+<footer class="site-footer">
+    <div class="brand">ResumeBuilder</div>
+    <div class="links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('features') }}">Templates</a>
+      <a href="{{ url_for('history') }}">History</a>
+      <a href="{{ url_for('home') }}#contact">Contact</a>
+    </div>
+    <div class="copy">© 2026 ResumeBuilder — Built with ♥</div>
+  </footer>
+    </div>
+
+<style>
+  .copy{
+    color: rgba(230, 238, 248, 0.7);
+    font-size: 13px;
+  }
+  footer a {
+    color: inherit;
+    opacity: 0.8;
+}
+  .site-footer .links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-right: 14px;
+    font-size: 14px;
+  }
+  .gauge svg{transform:rotate(-90deg);}
+   .small{font-size:18px; color:var(--muted)}
+  .gauge .bg{stroke:#ffffff33;stroke-width:14;fill:none}
+  .gauge .fg{stroke:#65f72b;stroke-width:14;stroke-linecap:round;fill:none;transition:stroke-dashoffset 1s ease}
+</style>
+
+<script>
+document.addEventListener('DOMContentLoaded', function(){
+  var gauge = document.getElementById('gauge');
+  if(!gauge) return;
+  var score = parseFloat(gauge.dataset.score) || 0;
+  var size = 150;
+  var r = 56;
+  var cx = size/2, cy = size/2;
+  var c = 2 * Math.PI * r;
+  var svgNS = 'http://www.w3.org/2000/svg';
+
+  var svg = document.createElementNS(svgNS,'svg');
+  svg.setAttribute('viewBox','0 0 '+size+' '+size);
+  svg.setAttribute('width','100%'); svg.setAttribute('height','100%');
+
+  var bg = document.createElementNS(svgNS,'circle');
+  bg.setAttribute('cx',cx); bg.setAttribute('cy',cy); bg.setAttribute('r',r);
+  bg.setAttribute('class','bg');
+
+  var fg = document.createElementNS(svgNS,'circle');
+  fg.setAttribute('cx',cx); fg.setAttribute('cy',cy); fg.setAttribute('r',r);
+  fg.setAttribute('class','fg');
+  fg.setAttribute('stroke-dasharray', c);
+  fg.setAttribute('stroke-dashoffset', c);
+
+  svg.appendChild(bg); svg.appendChild(fg);
+  gauge.appendChild(svg);
+
+  // Color: <50% red, >=50% green
+  if(score < 50) fg.setAttribute('stroke','#ef4444');
+  else fg.setAttribute('stroke','#10b981');
+
+  // Animate arc
+  var offset = c * (1 - Math.max(0, Math.min(100, score)) / 100);
+  setTimeout(function(){ fg.style.strokeDashoffset = offset; }, 60);
+
+  // Animate number
+  var scoreText = document.getElementById('scoreText');
+  if(scoreText){
+    var current = 0;
+    var duration = 900;
+    var stepTime = 20;
+    var steps = Math.ceil(duration / stepTime);
+    var inc = score / steps;
+    var t = setInterval(function(){
+      current += inc;
+      if(current >= score){ current = score; clearInterval(t); }
+      scoreText.textContent = Math.round(current) + '%';
+    }, stepTime);
+  }
+});
+</script>
+
+{% endif %}
+
+{% if error %}
+<p style="color:red">{{ error }}</p>
+{% endif %}
+
+
+</body>
+</html>

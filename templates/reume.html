@@ -1,0 +1,909 @@
+{% extends "base.html" %}
+
+{% block title %}Resume Builder — Create Resume{% endblock %}
+
+{% block content %}
+<style>
+  :root {
+    --bg: #0f1724;
+    --card: #0b1220;
+    --accent: #6366f1;
+    --muted: #94a3b8;
+    --glass: rgba(255, 255, 255, 0.04);
+  }
+
+  * {
+    box-sizing: border-box
+  }
+
+  body {
+    margin: 0;
+    font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg, #071123 0%, #0b1220 60%);
+    color: #e6eef8;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 32px;
+  }
+
+  .container {
+    width: 100%;
+    max-width: 980px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border-radius: 12px;
+    padding: 28px;
+    box-shadow: 0 10px 30px rgba(2, 6, 23, 0.6);
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 22px;
+    margin-top: 20px;
+  }
+
+  header {
+    grid-column: 1 / -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px
+  }
+
+  header h1 {
+    font-size: 20px;
+    margin: 0
+  }
+
+  header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px
+  }
+
+  form {
+    padding: 6px
+  }
+
+  .field {
+    margin-bottom: 14px
+  }
+
+  label {
+    display: block;
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 6px
+  }
+
+  input[type="text"],
+  input[type="email"],
+  input[type="password"],
+  input[type="tel"],
+  select,
+  textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: var(--card);
+    color: inherit;
+    font-size: 14px;
+    outline: none;
+    transition: box-shadow .15s, border-color .15s;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    box-shadow: 0 4px 18px rgba(99, 102, 241, 0.14);
+    border-color: rgba(99, 102, 241, 0.6)
+  }
+
+  .two-cols {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px
+  }
+
+  .upload {
+    display: flex;
+    align-items: center;
+    gap: 12px
+  }
+
+  .avatar-preview {
+    width: 72px;
+    height: 72px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px dashed rgba(255, 255, 255, 0.04)
+  }
+
+  .btn {
+    display: inline-block;
+    padding: 10px 14px;
+    border-radius: 10px;
+    background: linear-gradient(90deg, var(--accent), #8b5cf6);
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    border: none;
+    cursor: pointer
+  }
+
+  .small {
+    font-size: 13px;
+    color: var(--muted)
+  }
+
+  .right-panel {
+    padding: 12px;
+    border-radius: 10px;
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+    border: 1px solid rgba(255, 255, 255, 0.02)
+  }
+
+  .card-title {
+    font-weight: 700;
+    margin: 0 0 10px 0
+  }
+
+  .check-row {
+    display: flex;
+    gap: 10px;
+    align-items: center
+  }
+
+  .skills {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap
+  }
+  .vv{
+    display: flex;
+  }
+  .hn{
+     
+    max-width: 100%;
+    padding: 171px;
+    margin-left: 46px;
+    background: url(https://wallpapers.com/images/hd/pine-trees-in-the-mist-png-05252024-s3itii9fc0up57rw.png);
+    background-position: center;
+    background-size: cover;
+    filter: contrast(90%) brightness(60%) grayscale(1);
+    border-radius: 22px;
+  }
+
+  .skill-chip {
+    background: var(--glass);
+    padding: 6px 8px;
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+
+  .note {
+    font-size: 12px;
+    color: var(--muted);
+    margin-top: 8px
+  }
+
+  footer {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    margin-top: 8px
+  }
+
+  .error {
+    color: #ff7b7b;
+    font-size: 13px
+  }
+
+  /* responsive */
+  @media (max-width:920px) {
+    header p {
+      padding: 5px;
+    }
+
+    #tt {
+      display: none;
+    }
+
+    .container {
+      grid-template-columns: 1fr;
+    }
+
+    .two-cols {
+      grid-template-columns: 1fr
+    }
+
+    .avatar-preview {
+      width: 64px;
+      height: 64px
+    }
+
+    /* make repeatable row items stack nicely on mobile */
+    .link-item,
+    .project-item,
+    .intern-item,
+    .education-item,
+    .exp-item {
+      display: flex;
+      flex-direction: column;
+      gap: 8px
+    }
+
+    .link-item input.link-label,
+    .link-item input.link-url,
+    .project-item .project-title,
+    .project-item .project-end,
+    .intern-item .intern-role,
+    .intern-item .intern-company,
+    .education-item .education-degree,
+    .education-item .education-school,
+    .exp-item .exp-title,
+    .exp-item .exp-company,
+    .exp-item .exp-location {
+      width: 100% !important
+    }
+
+    .exp-item textarea.exp-desc {
+      min-height: 64px
+    }
+
+    .exp-item div {
+      width: 100%
+    }
+
+    /* ensure add/remove buttons are full-width and stacked */
+    .btn.remove-btn {
+      align-self: flex-end
+    }
+
+    .container {
+      padding: 16px
+    }
+
+    body {
+      padding: 16px
+    }
+
+    .right-panel {
+      order: 2
+    }
+
+    form {
+      width: 95%;
+      order: 1
+    }
+
+    .j {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    .hn{
+      display: none;
+    }
+  }
+  #tt{
+    display: none;
+  }
+</style>
+</head>
+
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Resume Builder — Create an account</h1>
+        <p>Sign up to save your resumes, use templates and generate PDFs.</p>
+      </div>
+    </header>
+<div class="vv">
+    <form id="regForm" method="POST"
+      action="{% if edit %}{{ url_for('update_resume', resume_id=resume_id) }}{% else %}{{ url_for('create_resume') }}{% endif %}"
+      novalidate>
+      {% if edit %}<input type="hidden" name="resume_id" value="{{ resume_id }}">{% endif %}
+      <div class="two-cols">
+        <div class="field">
+          <label for="firstName">First name</label>
+          <input id="firstName" name="firstName" type="text" autocomplete="given-name" required placeholder="Ada"
+            value="{{ resume.firstName|default('') }}">
+        </div>
+        <div class="field">
+          <label for="lastName">Last name</label>
+          <input id="lastName" name="lastName" type="text" autocomplete="family-name" required placeholder="Lovelace"
+            value="{{ resume.lastName|default('') }}">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="you@example.com"
+          value="{{ resume.email|default('') }}">
+      </div>
+
+
+
+      <div class="field">
+        <label for="title">Current job title</label>
+        <input id="title" name="title" type="text" placeholder="Frontend Engineer"
+          value="{{ resume.title|default('') }}">
+      </div>
+
+      <div class="two-cols">
+        <div class="field">
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" type="tel" placeholder="+91 98765 43210"
+            value="{{ resume.phone|default('') }}">
+        </div>
+        <div class="field">
+          <label for="experience">Experience</label>
+          <select id="experience" name="experience">
+            <option value="0-1">0–1 year</option>
+            <option value="1-3">1–3 years</option>
+            <option value="3-5">3–5 years</option>
+            <option value="5+">5+ years</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="location">Location</label>
+        <input id="location" name="location" type="text" placeholder="City, State (e.g. Bangalore, India)"
+          value="{{ resume.location|default('') }}">
+      </div>
+
+      <div class="field">
+        <label>Profile photo</label>
+        <div class="upload">
+          <div class="avatar-preview" id="avatarPreview">No image</div>
+          <div style="flex:1">
+            <input id="photo" name="photo" type="file" accept="image/*">
+            <div class="note">Optional — recommended size 400×400px. Supported: JPG, PNG.</div>
+          </div>
+        </div>
+      </div>
+
+
+
+      <div class="field">
+        <label for="linked">LinkedIn / Portfolio</label>
+        <input id="linked" name="linked" type="text" placeholder="https://linkedin.com/in/yourname"
+          value="{{ resume.linked|default('') }}">
+      </div>
+      <div class="field">
+        <label for="github">Github Link</label>
+        <input id="github" name="github" type="text" placeholder="https://github.com/yourname"
+          value="{{ resume.github|default('') }}">
+      </div>
+
+      <div class="field">
+        <label>Additional links (optional)</label>
+        <div id="linksList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="link-item" style="display:flex;gap:8px;align-items:center">
+            <input type="text" class="link-label" placeholder="Label (e.g. Portfolio, Twitter)"
+              style="width:200px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="text" class="link-url" placeholder="https://example.com"
+              style="flex:1;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <button type="button" class="btn remove-btn"
+              style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Remove</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addLinkBtn">Add link</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="about">Objective / Summary</label>
+        <textarea id="about" name="about" rows="3"
+          placeholder="A short professional summary...">{{ resume.about|default('') }}</textarea>
+      </div>
+      <div class="field">
+        <label>Work Experience</label>
+        <div id="experiencesList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="exp-item"
+            style="display:flex;flex-direction:column;gap:8px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04)">
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <input type="text" class="exp-title" placeholder="Job title (e.g. Senior Developer)"
+                style="flex:1;min-width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+              <input type="text" class="exp-company" placeholder="Company"
+                style="width:220px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+              <input type="text" class="exp-location" placeholder="Location"
+                style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            </div>
+            <div class="j" style="display:flex;gap:8px;align-items:center">
+              <input type="month" class="exp-start"
+                style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+              <input type="month" class="exp-end"
+                style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+              <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" class="exp-present">
+                Present</label>
+              <button type="button" class="btn remove-btn"
+                style="background:transparent;border:1px solid rgba(255,255,255,0.06);margin-left:auto">Remove</button>
+            </div>
+            <textarea class="exp-desc" placeholder="Describe responsibilities and achievements" rows="2"
+              style="width:100%;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit"></textarea>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addExperienceBtn">Add experience</button>
+        </div>
+      </div>
+      <div class="field">
+        <label>Projects</label>
+        <div id="projectsList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="project-item" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" class="project-title" placeholder="Project title"
+              style="flex:1;min-width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="month" class="project-end"
+              style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" class="project-present">
+              Present</label>
+            <button type="button" class="btn remove-btn"
+              style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Remove</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addProjectBtn">Add project</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Internships</label>
+        <div id="internshipsList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="intern-item" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" class="intern-role" placeholder="Internship / role"
+              style="flex:1;min-width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="text" class="intern-company" placeholder="Company"
+              style="width:180px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="month" class="intern-end"
+              style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" class="intern-present">
+              Present</label>
+            <button type="button" class="btn remove-btn"
+              style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Remove</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addInternBtn">Add internship</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Certificates</label>
+        <div id="certsList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="cert-item" style="display:flex;gap:8px">
+            <input type="text" class="cert-input" placeholder="Certificate name"
+              style="flex:1;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <button type="button" class="btn remove-btn"
+              style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Remove</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addCertBtn">Add certificate</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Education</label>
+        <div id="educationList" style="display:flex;flex-direction:column;gap:8px">
+          <div class="education-item" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <input type="text" class="education-degree" placeholder="Degree"
+              style="flex:1;min-width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="text" class="education-school" placeholder="Institution"
+              style="width:220px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <input type="month" class="education-end"
+              style="width:160px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+            <label style="display:flex;align-items:center;gap:6px"><input type="checkbox" class="education-present">
+              Present</label>
+            <button type="button" class="btn remove-btn"
+              style="background:transparent;border:1px solid rgba(255,255,255,0.06);">Remove</button>
+          </div>
+        </div>
+        <div style="margin-top:8px;display:flex;gap:8px">
+          <button type="button" class="btn" id="addEducationBtn">Add education</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Top skills</label>
+        <div class="skills" id="skillsList"></div>
+        <div style="margin-top:8px; display:flex; gap:8px; flex-wrap:wrap">
+          <input id="skillInput" placeholder="Skill name"
+            style="flex:1;min-width:140px;padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit">
+          <select id="skillLevel"
+            style="padding:8px;border-radius:8px;background:var(--card);border:1px solid rgba(255,255,255,0.04);color:inherit;width:140px">
+            <option value="Beginner">Beginner</option>
+            <option value="Intermediate" selected>Intermediate</option>
+            <option value="Advanced">Advanced</option>
+            <option value="Expert">Expert</option>
+          </select>
+          <button type="button" class="btn" id="addSkillBtn">Add</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="check-row"><input id="newsletter" type="checkbox"> <span style="margin-left:8px">Send me product
+            updates and tips</span></label>
+      </div>
+
+      <div class="field">
+        <label class="check-row"><input id="agree" type="checkbox" required> <span style="margin-left:8px">I agree to
+            the <a href="#" style="color:var(--accent)">Terms</a> and <a href="#" style="color:var(--accent)">Privacy
+              Policy</a>.</span></label>
+        <div class="error" id="agreeError" style="display:none">You must accept terms to continue.</div>
+      </div>
+
+      <div class="field" style="margin-top:14px">
+        <label for="template">Choose Template</label>
+        <select id="template" name="template">
+          <option value="desgin1" {% if resume.template=='desgin1' %}selected{% endif %}>Design 1 (Two-column)</option>
+          <option value="design2" {% if resume.template=='design2' %}selected{% endif %}>Design 2 (One-column)</option>
+          <option value="desgin3" {% if resume.template=='desgin3' %}selected{% endif %}>Design 3 (Header accent)
+          </option>
+          <option value="design4" {% if resume.template=='design4' %}selected{% endif %}>Design 4 (Minimal)</option>
+        </select>
+      </div>
+
+      <div style="display:flex; gap:12px; align-items:center; margin-top:8px">
+        <button type="submit" class="btn">{% if edit %}Update Resume{% else %}Create Resume{% endif %}</button>
+        <div class="small">By creating an account you agree to our policy. No spam.</div>
+      </div>
+
+    </form><div class="hn"></div>
+    </div>
+
+
+
+    <footer>
+      <div class="small" id="tt">Online Resume Builder Project </div>
+      <div class="small" id="tt">© Resume Builder</div>
+    </footer>
+  </div>
+
+  <script>
+    // Basic client-side interactions and validation
+    const password = document.getElementById('password');
+    const confirmPassword = document.getElementById('confirmPassword');
+    const confirmError = document.getElementById('confirmError');
+    const strengthText = document.getElementById('strengthText');
+    const regForm = document.getElementById('regForm');
+    const avatarPreview = document.getElementById('avatarPreview');
+    const photoInput = document.getElementById('photo');
+    const previewName = document.getElementById('previewName');
+    const previewTitle = document.getElementById('previewTitle');
+    const skillInput = document.getElementById('skillInput');
+    const skillLevel = document.getElementById('skillLevel');
+    const addSkillBtn = document.getElementById('addSkillBtn');
+    const skillsList = document.getElementById('skillsList');
+    const projectsList = document.getElementById('projectsList');
+    const addProjectBtn = document.getElementById('addProjectBtn');
+    const internshipsList = document.getElementById('internshipsList');
+    const addInternBtn = document.getElementById('addInternBtn');
+    const experiencesList = document.getElementById('experiencesList');
+    const addExperienceBtn = document.getElementById('addExperienceBtn');
+    const linksList = document.getElementById('linksList');
+    const addLinkBtn = document.getElementById('addLinkBtn');
+    const certsList = document.getElementById('certsList');
+    const addCertBtn = document.getElementById('addCertBtn');
+    const agree = document.getElementById('agree');
+    const agreeError = document.getElementById('agreeError');
+
+    function checkPwStrength(pw) {
+      let score = 0;
+      if (pw.length >= 8) score++;
+      if (/[A-Z]/.test(pw)) score++;
+      if (/[0-9]/.test(pw)) score++;
+      if (/[^A-Za-z0-9]/.test(pw)) score++;
+      if (score <= 1) return 'Weak';
+      if (score === 2) return 'Okay';
+      if (score === 3) return 'Good';
+      return 'Strong';
+    }
+
+
+
+    photoInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (!file.type.startsWith('image/')) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const img = new Image();
+        img.src = reader.result;
+        img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover'; img.style.borderRadius = '8px';
+        avatarPreview.innerHTML = '';
+        avatarPreview.appendChild(img);
+      };
+      reader.readAsDataURL(file);
+    });
+
+    // preview name/title
+    ['firstName', 'lastName', 'title'].forEach(id => {
+      document.getElementById(id).addEventListener('input', () => {
+        const fn = document.getElementById('firstName').value.trim();
+        const ln = document.getElementById('lastName').value.trim();
+        previewName.textContent = (fn || ln) ? (fn + (ln ? ' ' + ln : '')) : '—';
+        const t = document.getElementById('title').value.trim();
+        previewTitle.textContent = t || '—';
+      });
+    });
+
+    function addSkill(text, level) {
+      const trimmed = text.trim(); if (!trimmed) return;
+      const chip = document.createElement('div');
+      chip.className = 'skill-chip'; chip.textContent = trimmed + ' • ' + level;
+      chip.title = 'Click to remove';
+      chip.style.cursor = 'pointer';
+      chip.addEventListener('click', () => chip.remove());
+      skillsList.appendChild(chip);
+    }
+
+    addSkillBtn.addEventListener('click', () => { addSkill(skillInput.value, skillLevel.value); skillInput.value = ''; });
+    skillInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); addSkill(skillInput.value, skillLevel.value); skillInput.value = ''; } });
+
+    // Add/remove project entries
+    function createRemoveBtn(item) {
+      const rem = document.createElement('button');
+      rem.type = 'button'; rem.className = 'btn remove-btn'; rem.textContent = 'Remove';
+      rem.style.background = 'transparent'; rem.style.border = '1px solid rgba(255,255,255,0.06)';
+      rem.addEventListener('click', () => item.remove());
+      return rem;
+    }
+
+    function addProjectItem() {
+      const item = document.createElement('div'); item.className = 'project-item';
+      item.style.display = 'flex'; item.style.gap = '8px'; item.style.flexWrap = 'wrap'; item.style.alignItems = 'center';
+      const title = document.createElement('input'); title.type = 'text'; title.className = 'project-title'; title.placeholder = 'Project title'; title.style.flex = '1'; title.style.minWidth = '160px';
+      const end = document.createElement('input'); end.type = 'month'; end.className = 'project-end'; end.style.width = '160px'; end.style.background = 'var(--card)'; end.style.border = '1px solid rgba(255,255,255,0.04)'; end.style.color = 'white'; end.style.padding = '8px'; end.style.borderRadius = '6px'; end.style.height = '38px';
+      const presentLabel = document.createElement('label'); presentLabel.style.display = 'flex'; presentLabel.style.alignItems = 'center'; presentLabel.style.gap = '6px';
+      const present = document.createElement('input'); present.type = 'checkbox'; present.className = 'project-present'; presentLabel.appendChild(present); presentLabel.appendChild(document.createTextNode('Present'));
+      const rem = createRemoveBtn(item);
+      item.appendChild(title); item.appendChild(end); item.appendChild(presentLabel); item.appendChild(rem);
+
+
+
+
+
+      projectsList.appendChild(item);
+    }
+
+    function addInternItem() {
+      const item = document.createElement('div'); item.className = 'intern-item';
+      item.style.display = 'flex'; item.style.gap = '8px'; item.style.flexWrap = 'wrap'; item.style.alignItems = 'center';
+      const role = document.createElement('input'); role.type = 'text'; role.className = 'intern-role'; role.placeholder = 'Internship / role'; role.style.flex = '1'; role.style.minWidth = '160px';
+      const company = document.createElement('input'); company.type = 'text'; company.className = 'intern-company'; company.placeholder = 'Company'; company.style.width = '180px';
+      const end = document.createElement('input'); end.type = 'month'; end.className = 'intern-end'; end.style.width = '160px'; end.style.background = 'var(--card)'; end.style.border = '1px solid rgba(255,255,255,0.04)'; end.style.color = 'white'; end.style.padding = '8px'; end.style.borderRadius = '6px'; end.style.height = '38px';
+      const presentLabel = document.createElement('label'); presentLabel.style.display = 'flex'; presentLabel.style.alignItems = 'center'; presentLabel.style.gap = '6px';
+      const present = document.createElement('input'); present.type = 'checkbox'; present.className = 'intern-present'; presentLabel.appendChild(present); presentLabel.appendChild(document.createTextNode('Present'));
+      const rem = createRemoveBtn(item);
+      item.appendChild(role); item.appendChild(company); item.appendChild(end); item.appendChild(presentLabel); item.appendChild(rem);
+      internshipsList.appendChild(item);
+    }
+
+    function addExperienceItem() {
+      const item = document.createElement('div'); item.className = 'exp-item';
+      item.style.display = 'flex'; item.style.flexDirection = 'column'; item.style.gap = '8px'; item.style.padding = '8px'; item.style.borderRadius = '8px'; item.style.background = 'var(--card)'; item.style.border = '1px solid rgba(255,255,255,0.04)';
+      const row1 = document.createElement('div'); row1.style.display = 'flex'; row1.style.gap = '8px'; row1.style.flexWrap = 'wrap';
+      const title = document.createElement('input'); title.type = 'text'; title.className = 'exp-title'; title.placeholder = 'Job title'; title.style.flex = '1'; title.style.minWidth = '160px';
+      const company = document.createElement('input'); company.type = 'text'; company.className = 'exp-company'; company.placeholder = 'Company'; company.style.width = '220px';
+      const location = document.createElement('input'); location.type = 'text'; location.className = 'exp-location'; location.placeholder = 'Location'; location.style.width = '160px';
+      row1.appendChild(title); row1.appendChild(company); row1.appendChild(location);
+
+      const row2 = document.createElement('div'); row2.style.display = 'flex'; row2.style.gap = '8px'; row2.style.alignItems = 'center';
+      const start = document.createElement('input'); start.type = 'month'; start.className = 'exp-start'; start.style.width = '160px'; start.style.background = 'var(--card)'; start.style.border = '1px solid rgba(255,255,255,0.04)'; start.style.color = 'white'; start.style.padding = '8px'; start.style.borderRadius = '6px'; start.style.height = '38px';
+      const end = document.createElement('input'); end.type = 'month'; end.className = 'exp-end'; end.style.width = '160px'; end.style.background = 'var(--card)'; end.style.border = '1px solid rgba(255,255,255,0.04)'; end.style.color = 'white'; end.style.padding = '8px'; end.style.borderRadius = '6px'; end.style.height = '38px';
+      const presentLabel = document.createElement('label'); presentLabel.style.display = 'flex'; presentLabel.style.alignItems = 'center'; presentLabel.style.gap = '6px';
+      const present = document.createElement('input'); present.type = 'checkbox'; present.className = 'exp-present'; presentLabel.appendChild(present); presentLabel.appendChild(document.createTextNode('Present'));
+      const rem = createRemoveBtn(item);
+      rem.style.marginLeft = 'auto';
+      row2.appendChild(start); row2.appendChild(end); row2.appendChild(presentLabel); row2.appendChild(rem);
+
+      const desc = document.createElement('textarea'); desc.className = 'exp-desc'; desc.rows = 2; desc.placeholder = 'Describe responsibilities and achievements'; desc.style.width = '100%'; desc.style.padding = '8px'; desc.style.borderRadius = '8px'; desc.style.background = 'var(--card)'; desc.style.border = '1px solid rgba(255,255,255,0.04)'; desc.style.color = 'inherit';
+
+      item.appendChild(row1); item.appendChild(row2); item.appendChild(desc);
+      experiencesList.appendChild(item);
+    }
+
+    function addLinkItem() {
+      const item = document.createElement('div'); item.className = 'link-item';
+      item.style.display = 'flex'; item.style.gap = '8px'; item.style.alignItems = 'center';
+      const label = document.createElement('input'); label.type = 'text'; label.className = 'link-label'; label.placeholder = 'Label (e.g. Portfolio)'; label.style.width = '200px';
+      const url = document.createElement('input'); url.type = 'text'; url.className = 'link-url'; url.placeholder = 'https://example.com'; url.style.flex = '1';
+      const rem = createRemoveBtn(item);
+      item.appendChild(label); item.appendChild(url); item.appendChild(rem);
+      linksList.appendChild(item);
+    }
+
+    function addEducationItem() {
+      const item = document.createElement('div'); item.className = 'education-item';
+      item.style.display = 'flex'; item.style.gap = '8px'; item.style.flexWrap = 'wrap'; item.style.alignItems = 'center';
+      const degree = document.createElement('input'); degree.type = 'text'; degree.className = 'education-degree'; degree.placeholder = 'Degree'; degree.style.flex = '1'; degree.style.minWidth = '160px';
+      const school = document.createElement('input'); school.type = 'text'; school.className = 'education-school'; school.placeholder = 'Institution'; school.style.width = '220px';
+      const end = document.createElement('input'); end.type = 'month'; end.className = 'education-end'; end.style.width = '160px'; end.style.background = 'var(--card)'; end.style.border = '1px solid rgba(255,255,255,0.04)'; end.style.color = 'white'; end.style.padding = '8px'; end.style.borderRadius = '6px'; end.style.height = '38px';
+      const presentLabel = document.createElement('label'); presentLabel.style.display = 'flex'; presentLabel.style.alignItems = 'center'; presentLabel.style.gap = '6px';
+      const present = document.createElement('input'); present.type = 'checkbox'; present.className = 'education-present'; presentLabel.appendChild(present); presentLabel.appendChild(document.createTextNode('Present'));
+      const rem = createRemoveBtn(item);
+      item.appendChild(degree); item.appendChild(school); item.appendChild(end); item.appendChild(presentLabel); item.appendChild(rem);
+      educationList.appendChild(item);
+    }
+
+    addProjectBtn.addEventListener('click', addProjectItem);
+    addInternBtn.addEventListener('click', addInternItem);
+    addExperienceBtn.addEventListener('click', addExperienceItem);
+    addLinkBtn.addEventListener('click', addLinkItem);
+    function addCertItem() {
+      const item = document.createElement('div');
+      item.style.display = 'flex'; item.style.gap = '8px'; item.style.alignItems = 'center';
+      const input = document.createElement('input'); input.type = 'text'; input.className = 'cert-input'; input.placeholder = 'Certificate name'; input.style.flex = '1'; input.style.padding = '8px'; input.style.borderRadius = '8px'; input.style.background = 'var(--card)'; input.style.border = '1px solid rgba(255,255,255,0.04)'; input.style.color = 'inherit';
+      const rem = createRemoveBtn(item);
+      item.appendChild(input); item.appendChild(rem);
+      certsList.appendChild(item);
+    }
+    addCertBtn.addEventListener('click', addCertItem);
+    const educationListEl = document.getElementById('educationList');
+    const addEducationBtn = document.getElementById('addEducationBtn');
+    addEducationBtn.addEventListener('click', addEducationItem);
+
+    // populate form if editing an existing resume
+    {% if resume %}
+    const existingResume = {{ resume| tojson }};
+    (function populateExisting() {
+      try {
+        document.getElementById('firstName').value = existingResume.firstName || '';
+        document.getElementById('lastName').value = existingResume.lastName || '';
+        document.getElementById('email').value = existingResume.email || '';
+        document.getElementById('title').value = existingResume.title || '';
+        document.getElementById('phone').value = existingResume.phone || '';
+        document.getElementById('location').value = existingResume.location || '';
+        document.getElementById('linked').value = existingResume.linked || '';
+        document.getElementById('github').value = existingResume.github || '';
+        document.getElementById('about').value = existingResume.about || '';
+        document.getElementById('template').value = existingResume.template || 'desgin1';
+
+        if (Array.isArray(existingResume.skills)) {
+          existingResume.skills.forEach(s => { const parts = (s || '').split(' • '); addSkill(parts[0] || '', parts[1] || 'Intermediate'); });
+        }
+
+        if (Array.isArray(existingResume.projects)) {
+          projectsList.innerHTML = '';
+          existingResume.projects.forEach(p => { addProjectItem(); const el = projectsList.lastElementChild; if (typeof p === 'string') { el.querySelector('.project-title').value = p; } else { el.querySelector('.project-title').value = p.title || ''; if (p.end_date === 'Present') el.querySelector('.project-present').checked = true; } });
+        }
+
+        if (Array.isArray(existingResume.internships)) {
+          internshipsList.innerHTML = '';
+          existingResume.internships.forEach(i => { addInternItem(); const el = internshipsList.lastElementChild; if (typeof i === 'string') { el.querySelector('.intern-role').value = i; } else { el.querySelector('.intern-role').value = i.title || ''; el.querySelector('.intern-company').value = i.company || ''; if (i.end_date === 'Present') el.querySelector('.intern-present').checked = true; } });
+        }
+
+        if (Array.isArray(existingResume.experiences)) {
+          experiencesList.innerHTML = '';
+          existingResume.experiences.forEach(j => { addExperienceItem(); const el = experiencesList.lastElementChild; el.querySelector('.exp-title').value = j.title || ''; el.querySelector('.exp-company').value = j.company || ''; el.querySelector('.exp-location').value = j.location || ''; if (j.end_date === 'Present') el.querySelector('.exp-present').checked = true; el.querySelector('.exp-desc').value = j.description || ''; });
+        }
+
+        if (Array.isArray(existingResume.links)) {
+          linksList.innerHTML = '';
+          existingResume.links.forEach(l => { addLinkItem(); const el = linksList.lastElementChild; el.querySelector('.link-label').value = l.label || ''; el.querySelector('.link-url').value = l.url || ''; });
+        }
+
+        if (Array.isArray(existingResume.certificates)) {
+          certsList.innerHTML = '';
+          existingResume.certificates.forEach(c => { addCertItem(); certsList.lastElementChild.querySelector('.cert-input').value = c; });
+        }
+
+        if (Array.isArray(existingResume.education)) {
+          educationList.innerHTML = '';
+          existingResume.education.forEach(ed => { addEducationItem(); const el = educationList.lastElementChild; if (typeof ed === 'string') { el.querySelector('.education-degree').value = ed; } else { el.querySelector('.education-degree').value = ed.degree || ''; el.querySelector('.education-school').value = ed.institution || ''; if (ed.end_date === 'Present') el.querySelector('.education-present').checked = true; } });
+        }
+
+        if (existingResume.photo) { const img = new Image(); img.src = existingResume.photo; img.style.width = '100%'; img.style.height = '100%'; img.style.objectFit = 'cover'; img.style.borderRadius = '8px'; avatarPreview.innerHTML = ''; avatarPreview.appendChild(img); }
+      } catch (e) { console.warn('populate error', e); }
+    })();
+    {% endif %}
+
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!agree.checked) { agreeError.style.display = 'block'; return; } else { agreeError.style.display = 'none'; }
+
+      // gather form data
+      const data = new FormData(regForm);
+      // append skills
+      const skills = Array.from(skillsList.querySelectorAll('.skill-chip'))
+        .map(c => c.textContent.trim())
+        .filter(Boolean);
+      data.set('skills', JSON.stringify(skills));
+
+      // helper to format YYYY-MM -> 'Mon YYYY'
+      function formatMonthYear(val) {
+        if (!val) return '';
+        const parts = val.split('-');
+        if (parts.length !== 2) return val;
+        const y = parts[0], m = parts[1];
+        const dt = new Date(y, parseInt(m, 10) - 1, 1);
+        return dt.toLocaleString('default', { month: 'short' }) + ' ' + y;
+      }
+
+      // collect projects
+      const projects = Array.from(document.querySelectorAll('.project-item')).map(el => {
+        const title = el.querySelector('.project-title')?.value || '';
+        const endVal = el.querySelector('.project-end')?.value || '';
+        const present = el.querySelector('.project-present')?.checked || false;
+        return { title: title, end_date: present ? 'Present' : formatMonthYear(endVal) };
+      }).filter(p => p.title);
+
+      // collect internships
+      const internships = Array.from(document.querySelectorAll('.intern-item')).map(el => {
+        const title = el.querySelector('.intern-role')?.value || '';
+        const company = el.querySelector('.intern-company')?.value || '';
+        const endVal = el.querySelector('.intern-end')?.value || '';
+        const present = el.querySelector('.intern-present')?.checked || false;
+        return { title: title, company: company, end_date: present ? 'Present' : formatMonthYear(endVal) };
+      }).filter(i => i.title);
+
+      // collect experiences (jobs)
+      const experiences = Array.from(document.querySelectorAll('.exp-item')).map(el => {
+        const title = el.querySelector('.exp-title')?.value || '';
+        const company = el.querySelector('.exp-company')?.value || '';
+        const location = el.querySelector('.exp-location')?.value || '';
+        const startVal = el.querySelector('.exp-start')?.value || '';
+        const endVal = el.querySelector('.exp-end')?.value || '';
+        const present = el.querySelector('.exp-present')?.checked || false;
+        const description = el.querySelector('.exp-desc')?.value || '';
+        return { title: title, company: company, location: location, start_date: formatMonthYear(startVal), end_date: present ? 'Present' : formatMonthYear(endVal), description: description };
+      }).filter(j => j.title || j.company || j.description);
+
+      data.set('experiences', JSON.stringify(experiences));
+
+      // collect additional links
+      const links = Array.from(document.querySelectorAll('.link-item')).map(el => {
+        const label = el.querySelector('.link-label')?.value || '';
+        const url = el.querySelector('.link-url')?.value || '';
+        return { label: label, url: url };
+      }).filter(l => l.url);
+      data.set('links', JSON.stringify(links));
+
+      // certificates
+      const certificates = Array.from(document.querySelectorAll('.cert-input')).map(i => i.value).filter(Boolean);
+
+      // education
+      const education = Array.from(document.querySelectorAll('.education-item')).map(el => {
+        const degree = el.querySelector('.education-degree')?.value || '';
+        const school = el.querySelector('.education-school')?.value || '';
+        const endVal = el.querySelector('.education-end')?.value || '';
+
+        const present = el.querySelector('.education-present')?.checked || false;
+        return { degree: degree, institution: school, end_date: present ? 'Present' : formatMonthYear(endVal) };
+      }).filter(e => e.degree || e.institution);
+
+      data.set('projects', JSON.stringify(projects));
+      data.set('internships', JSON.stringify(internships));
+      data.set('certificates', JSON.stringify(certificates));
+      data.set('education', JSON.stringify(education));
+
+      // POST to backend
+      fetch(regForm.action, {
+        method: 'POST',
+        body: data
+      })
+        .then(res => res.text())
+        .then(html => {
+          // Redirect to the generated resume
+          document.open();
+          document.write(html);
+          document.close();
+        })
+        .catch(err => alert('Error: ' + err.message));
+    });
+  </script>
+  </style>
+  {% endblock %}
